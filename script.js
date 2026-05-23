@@ -350,29 +350,20 @@ document.addEventListener('keydown', (e) => {
     }
 });
 
-document.getElementById('upBtn').addEventListener('click', () => setDirection(0, -1));
-document.getElementById('downBtn').addEventListener('click', () => setDirection(0, 1));
-document.getElementById('leftBtn').addEventListener('click', () => setDirection(-1, 0));
-document.getElementById('rightBtn').addEventListener('click', () => setDirection(1, 0));
-
-document.getElementById('upBtn').addEventListener('touchstart', (e) => { e.preventDefault(); setDirection(0, -1); });
-document.getElementById('downBtn').addEventListener('touchstart', (e) => { e.preventDefault(); setDirection(0, 1); });
-document.getElementById('leftBtn').addEventListener('touchstart', (e) => { e.preventDefault(); setDirection(-1, 0); });
-document.getElementById('rightBtn').addEventListener('touchstart', (e) => { e.preventDefault(); setDirection(1, 0); });
-
-canvas.addEventListener('touchstart', (e) => e.preventDefault());
-
-// ---- SWIPE SUPPORT ----
+// ---- SWIPE + TOUCH SUPPORT ----
 let touchStartX = 0, touchStartY = 0;
+
 canvas.addEventListener('touchstart', (e) => {
+    e.preventDefault();
     const t = e.touches[0];
     touchStartX = t.clientX;
     touchStartY = t.clientY;
-}, { passive: true });
+}, { passive: false });
 
 canvas.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
 
 canvas.addEventListener('touchend', (e) => {
+    e.preventDefault();
     const t = e.changedTouches[0];
     const dx = t.clientX - touchStartX;
     const dy = t.clientY - touchStartY;
@@ -382,7 +373,7 @@ canvas.addEventListener('touchend', (e) => {
     } else {
         setDirection(0, dy > 0 ? 1 : -1);
     }
-}, { passive: true });
+}, { passive: false });
 
 // ---- RESTART ----
 restartBtn.addEventListener('click', () => {

@@ -123,42 +123,13 @@ canvas {
     height: auto;
 }
 
-/* ---- CONTROLS ---- */
-.controls {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    margin-top: 4px;
-}
-
-.controls-row {
-    display: flex;
-    gap: 6px;
-}
-
-.control-btn {
-    width: 64px;
-    height: 64px;
-    border: 2px solid #00ddff;
-    border-radius: 12px;
-    background: rgba(0, 221, 255, 0.06);
-    color: #00ddff;
-    font-size: 22px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.15s;
-    touch-action: manipulation;
-    -webkit-tap-highlight-color: transparent;
-    user-select: none;
-}
-
-.control-btn:active {
-    background: rgba(0, 221, 255, 0.25);
-    box-shadow: 0 0 20px #00ddff;
-    transform: scale(0.92);
+/* ---- SWIPE HINT ---- */
+.swipe-hint {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    color: #555577;
+    letter-spacing: 1px;
+    margin-top: 2px;
 }
 
 /* ---- OVERLAYS (name prompt + game over) ---- */
@@ -344,35 +315,9 @@ canvas {
     .title-welcome { font-size: 10px; letter-spacing: 3px; }
     .title-game { font-size: 11px; letter-spacing: 5px; }
     canvas { width: 320px; height: 320px; }
-    .control-btn { width: 56px; height: 56px; font-size: 18px; }
+
     .overlay-box { padding: 24px 20px; min-width: 260px; }
     .go-title { font-size: 28px !important; }
 }
 
-@media (min-width: 768px) {
-    .control-btn:hover {
-        background: rgba(0, 221, 255, 0.12);
-        box-shadow: 0 0 12px rgba(0, 221, 255, 0.2);
-    }
-}
 
-@media (hover: none) and (pointer: coarse) {
-    .control-btn {
-        width: 72px;
-        height: 72px;
-        font-size: 26px;
-        border-radius: 16px;
-    }
-    .controls { gap: 8px; }
-    .controls-row { gap: 8px; }
-}
-
-@media (hover: hover) {
-    .controls {
-        opacity: 0.5;
-        transition: opacity 0.3s;
-    }
-    .game-wrapper:hover .controls {
-        opacity: 1;
-    }
-}
